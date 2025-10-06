@@ -1,0 +1,21 @@
+version: "3.7"
+
+networks:
+  template-network:
+    name: ${DOCKER_NETWORK}
+    driver: bridge
+    external: true
+
+services:
+  ws.gateway:
+    container_name: ws.gateway
+    labels:
+      svc: "ws-gateway"
+    restart: always
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    ports:
+      - "2053:3000"
+    networks:
+      - template-network
